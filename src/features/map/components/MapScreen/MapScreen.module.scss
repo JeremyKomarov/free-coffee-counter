@@ -1,0 +1,83 @@
+@use "breakpoints" as bp;
+
+.screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column-reverse;
+  gap: var(--space-3);
+  min-height: 0;
+  padding: 0 var(--page-gutter) var(--space-4);
+
+  @include bp.laptop {
+    flex-direction: row;
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+}
+
+.side {
+  flex-shrink: 0;
+  min-width: 0;
+
+  @include bp.laptop {
+    width: 280px;
+    min-height: 0;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  @include bp.desktop {
+    width: 320px;
+  }
+}
+
+.mapFrame {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid var(--color-surface);
+  border-radius: var(--radius-lg);
+  background: var(--pastel-sky);
+  box-shadow: var(--shadow-soft);
+  isolation: isolate;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+}
+
+.overlay {
+  position: absolute;
+  inset: auto var(--space-3) var(--space-3);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font-display);
+  text-align: center;
+}
+
+.overlayLink {
+  color: var(--color-accent);
+  text-decoration: underline;
+}

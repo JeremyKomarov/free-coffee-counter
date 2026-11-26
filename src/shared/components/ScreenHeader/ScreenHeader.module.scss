@@ -1,0 +1,45 @@
+@use "breakpoints" as bp;
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--page-gutter) var(--space-3);
+
+  @include bp.short {
+    padding-block: var(--space-2);
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.titles {
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-xl);
+
+  @include bp.laptop {
+    font-size: var(--text-2xl);
+  }
+}
+
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: var(--space-2);
+}

@@ -1,0 +1,82 @@
+@use "breakpoints" as bp;
+
+.screen {
+  display: grid;
+  place-items: center;
+  height: 100dvh;
+  padding: var(--space-4);
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 15% 20%, var(--pastel-pink) 0, transparent 35%),
+    radial-gradient(circle at 85% 80%, var(--pastel-sky) 0, transparent 35%),
+    radial-gradient(circle at 80% 15%, var(--pastel-butter) 0, transparent 25%),
+    var(--color-bg);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: min(420px, 100%);
+  padding: var(--space-6) var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-pop);
+
+  @include bp.tablet {
+    padding: var(--space-7) var(--space-6);
+  }
+
+  @include bp.short {
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-5);
+  }
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: var(--radius-lg);
+  background: var(--pastel-peach);
+  color: var(--color-coffee);
+  transform: rotate(-8deg);
+
+  svg {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  @include bp.short {
+    display: none;
+  }
+}
+
+.title {
+  font-size: var(--text-xl);
+  text-align: center;
+
+  @include bp.tablet {
+    font-size: var(--text-2xl);
+  }
+}
+
+.subtitle {
+  margin-top: calc(var(--space-3) * -1);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.notice {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--pastel-butter);
+  font-size: var(--text-sm);
+}
+
+.error {
+  color: var(--color-danger-ink);
+  font-size: var(--text-sm);
+}

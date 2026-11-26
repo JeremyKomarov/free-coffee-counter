@@ -1,0 +1,36 @@
+// Mobile-first breakpoints. Mobile (< 640px) is the base style.
+$tablet: 640px; // iPad
+$laptop: 1024px;
+$desktop: 1440px;
+$wide: 1920px;
+
+@mixin tablet {
+  @media (min-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin laptop {
+  @media (min-width: $laptop) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: $wide) {
+    @content;
+  }
+}
+
+// Short viewports (phones in landscape, small laptops).
+@mixin short {
+  @media (max-height: 560px) {
+    @content;
+  }
+}

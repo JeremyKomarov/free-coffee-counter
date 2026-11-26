@@ -1,0 +1,37 @@
+@use "breakpoints" as bp;
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-bottom-height) + var(--space-4));
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: calc(100vw - var(--space-6));
+  padding: var(--space-3) var(--space-5);
+  background: var(--pastel-butter);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-pop);
+  font-family: var(--font-display);
+  transform: translateX(-50%);
+  animation: pop 320ms cubic-bezier(0.2, 1.4, 0.4, 1);
+
+  @include bp.tablet {
+    bottom: var(--space-6);
+  }
+}
+
+.icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  color: var(--color-coffee);
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(0.9);
+  }
+}

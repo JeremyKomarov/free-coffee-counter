@@ -1,0 +1,44 @@
+// Styles for the Leaflet divIcon pins (see utils/markerIcon.js).
+// Include inside a module class that wraps the map: `.map { @include pin.styles; }`.
+@mixin styles {
+  :global(.coffee-pin-wrap) {
+    background: none;
+    border: 0;
+  }
+
+  :global(.coffee-pin) {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 3px solid var(--color-surface);
+    border-radius: 50% 50% 50% 4px;
+    background: var(--pastel-lavender);
+    box-shadow: var(--shadow-soft);
+    transform: rotate(-45deg);
+    transition: transform var(--transition);
+  }
+
+  :global(.coffee-pin__label) {
+    transform: rotate(45deg);
+    font-family: var(--font-display);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-text);
+    white-space: nowrap;
+  }
+
+  :global(.coffee-pin--ready) {
+    background: var(--color-success);
+  }
+
+  :global(.coffee-pin--selected) {
+    background: var(--color-primary);
+    transform: rotate(-45deg) scale(1.15);
+  }
+
+  :global(.leaflet-popup-content-wrapper) {
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+  }
+}

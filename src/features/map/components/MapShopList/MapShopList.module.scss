@@ -1,0 +1,83 @@
+@use "breakpoints" as bp;
+
+// Mobile/tablet: horizontal chip strip. Laptop+: vertical side list.
+.list {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+
+  @include bp.laptop {
+    flex-direction: column;
+    height: 100%;
+    padding: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 220px;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  border: 2px solid transparent;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  font-family: var(--font-display);
+  text-align: left;
+  transition: border-color var(--transition);
+
+  &:hover {
+    border-color: var(--color-primary);
+  }
+
+  @include bp.laptop {
+    max-width: none;
+    border-radius: var(--radius-md);
+    box-shadow: none;
+    background: var(--color-surface-muted);
+  }
+}
+
+.selected {
+  border-color: var(--color-primary);
+  background: var(--pastel-pink);
+}
+
+.name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-shrink: 0;
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--pastel-lavender);
+  font-size: var(--text-xs);
+
+  svg {
+    width: 0.85rem;
+    height: 0.85rem;
+  }
+}
+
+.ready {
+  background: var(--color-success);
+  color: var(--color-success-ink);
+}

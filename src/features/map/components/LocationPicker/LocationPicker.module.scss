@@ -1,0 +1,23 @@
+@use "breakpoints" as bp;
+@use "../../styles/pin";
+
+.wrap {
+  overflow: hidden;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.map {
+  height: 200px;
+  width: 100%;
+
+  @include bp.tablet {
+    height: 240px;
+  }
+
+  @include bp.short {
+    height: 160px;
+  }
+
+  @include pin.styles;
+}
