@@ -1,7 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { geocodeAddress } from "@/features/map/utils/geocode";
 import { MAX_CUPS, MIN_CUPS, toFormValues, toShopRow, validateShop } from "../utils/shopForm";
+import { useDebouncedValue } from "./useDebouncedValue";
+
+const ADDRESS_DEBOUNCE_MS = 800;
+const MIN_ADDRESS_LENGTH = 4;
 
 export function useShopForm({ shop, onSave }) {
   const [values, setValues] = useState(() => toFormValues(shop));
@@ -9,8 +14,41 @@ export function useShopForm({ shop, onSave }) {
   const [saving, setSaving] = useState(false);
   const [submitError, setSubmitError] = useState("");
   const [locating, setLocating] = useState(false);
+  // Only geocode addresses the user typed, not the one loaded for editing.
+  const [addressTyped, setAddressTyped] = useState(false);
+  // Outcome of the last finished search: { query, status: found | notFound | error }.
+  const [searchResult, setSearchResult] = useState(null);
 
   const setField = (field, value) => setValues((prev) => ({ ...prev, [field]: value }));
+
+  const setAddress = (value) => {
+    setAddressTyped(true);
+    setField("address", value);
+  };
+
+  const debouncedAddress = useDebouncedValue(values.address.trim(), ADDRESS_DEBOUNCE_MS);
+  const shouldSearch = addressTyped && debouncedAddress.length >= MIN_ADDRESS_LENGTH;
+
+  useEffect(() => {
+    if (!shouldSearch) return;
+    const controller = new AbortController();
+    const query = debouncedAddress;
+    geocodeAddress(query, { signal: controller.signal })
+      .then((location) => {
+        if (location) setValues((prev) => ({ ...prev, location }));
+        setSearchResult({ query, status: location ? "found" : "notFound" });
+      })
+      .catch((err) => {
+        if (err.name !== "AbortError") setSearchResult({ query, status: "error" });
+      });
+    return () => controller.abort();
+  }, [debouncedAddress, shouldSearch]);
+
+  // idle | searching | found | notFound | error
+  let addressSearch = "idle";
+  if (shouldSearch) {
+    addressSearch = searchResult?.query === debouncedAddress ? searchResult.status : "searching";
+  }
 
   const stepCups = (delta) =>
     setValues((prev) => {
@@ -58,7 +96,9 @@ export function useShopForm({ shop, onSave }) {
     saving,
     submitError,
     locating,
+    addressSearch,
     setField,
+    setAddress,
     stepCups,
     locateMe,
     submit,

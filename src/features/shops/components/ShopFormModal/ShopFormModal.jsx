@@ -15,10 +15,27 @@ const LocationPicker = dynamic(
 
 const FORM_ID = "shop-form";
 
+const ADDRESS_HINTS = {
+  searching: "Searching the map for that address…",
+  notFound: "Address not found. Tap the map to drop a pin.",
+  error: "Address search failed. Tap the map to drop a pin.",
+};
+
 export default function ShopFormModal({ shop, onClose, onSave, onDelete }) {
   const isEdit = Boolean(shop);
-  const { values, errors, saving, submitError, locating, setField, stepCups, locateMe, submit } =
-    useShopForm({ shop, onSave });
+  const {
+    values,
+    errors,
+    saving,
+    submitError,
+    locating,
+    addressSearch,
+    setField,
+    setAddress,
+    stepCups,
+    locateMe,
+    submit,
+  } = useShopForm({ shop, onSave });
 
   const footer = (
     <>
@@ -60,7 +77,7 @@ export default function ShopFormModal({ shop, onClose, onSave, onDelete }) {
           value={values.address}
           error={errors.address}
           maxLength={200}
-          onChange={(event) => setField("address", event.target.value)}
+          onChange={(event) => setAddress(event.target.value)}
         />
 
         <div className={styles.cups}>
@@ -100,10 +117,11 @@ export default function ShopFormModal({ shop, onClose, onSave, onDelete }) {
             </Button>
           </div>
           <LocationPicker value={values.location} onChange={(loc) => setField("location", loc)} />
-          <span className={styles.hint}>
-            {values.location
-              ? `Pinned at ${values.location.lat.toFixed(4)}, ${values.location.lng.toFixed(4)}`
-              : "Tap the map to drop a pin."}
+          <span className={styles.hint} aria-live="polite">
+            {ADDRESS_HINTS[addressSearch] ??
+              (values.location
+                ? `Pinned at ${values.location.lat.toFixed(4)}, ${values.location.lng.toFixed(4)}`
+                : "Type an address or tap the map to drop a pin.")}
           </span>
         </div>
 
