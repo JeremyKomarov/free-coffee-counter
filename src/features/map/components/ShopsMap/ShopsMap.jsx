@@ -6,6 +6,7 @@ import L from "leaflet";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 import { SHOP_ZOOM, TILE_ATTRIBUTION, TILE_URL, WORLD_CENTER, WORLD_ZOOM } from "../../utils/mapConfig";
 import { createPinIcon } from "../../utils/markerIcon";
+import { useEffectsActive } from "../../hooks/useEffectsActive";
 import styles from "./ShopsMap.module.scss";
 
 function FitToPins({ pins }) {
@@ -48,6 +49,9 @@ function ResizeWatcher() {
 }
 
 export default function ShopsMap({ pins, selectedId, onSelect }) {
+  const active = useEffectsActive();
+  if (!active) return <div className={styles.map} />;
+
   return (
     <MapContainer center={WORLD_CENTER} zoom={WORLD_ZOOM} className={styles.map} zoomControl={false}>
       <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />

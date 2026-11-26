@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { MapContainer, Marker, TileLayer, useMap, useMapEvents } from "react-leaflet";
 import { SHOP_ZOOM, TILE_ATTRIBUTION, TILE_URL, WORLD_CENTER, WORLD_ZOOM } from "../../utils/mapConfig";
 import { createPinIcon } from "../../utils/markerIcon";
+import { useEffectsActive } from "../../hooks/useEffectsActive";
 import styles from "./LocationPicker.module.scss";
 
 const pinIcon = createPinIcon({ label: "☕" });
@@ -27,21 +28,24 @@ function FollowValue({ value }) {
 }
 
 export default function LocationPicker({ value, onChange }) {
+  const active = useEffectsActive();
   const center = value ? [value.lat, value.lng] : WORLD_CENTER;
 
   return (
     <div className={styles.wrap}>
-      <MapContainer
-        center={center}
-        zoom={value ? SHOP_ZOOM - 1 : WORLD_ZOOM}
-        className={styles.map}
-        scrollWheelZoom={false}
-      >
-        <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
-        <ClickToPick onChange={onChange} />
-        <FollowValue value={value} />
-        {value && <Marker position={[value.lat, value.lng]} icon={pinIcon} />}
-      </MapContainer>
+      {active && (
+        <MapContainer
+          center={center}
+          zoom={value ? SHOP_ZOOM - 1 : WORLD_ZOOM}
+          className={styles.map}
+          scrollWheelZoom={false}
+        >
+          <TileLayer url={TILE_URL} attribution={TILE_ATTRIBUTION} />
+          <ClickToPick onChange={onChange} />
+          <FollowValue value={value} />
+          {value && <Marker position={[value.lat, value.lng]} icon={pinIcon} />}
+        </MapContainer>
+      )}
     </div>
   );
 }
